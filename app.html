@@ -1069,7 +1069,7 @@ function renderGz(){const t=$('#tree');t.textContent='';const G=D.struct||[];
 function gzOpen(i,cov){GZV.i=i;GZV.cov=!!cov;GZV.open.clear();let v=$('#gzv');if(!v){v=el('div',{id:'gzv'});document.body.append(v)}gzDraw()}
 function gzDraw(){const v=$('#gzv');if(!v)return;const G=D.struct||[];const g=G[GZV.i];if(!g){v.remove();return}const os=v.querySelector('.scr'),oy=os?os.scrollTop:0,ox=os?os.scrollLeft:0,same=v.dataset.gi===String(GZV.i);v.dataset.gi=String(GZV.i);v.textContent='';
   const nk=(g.kws||[]).length,nt=(g.chapters||[]).length;
-  const hidden=(GZV.cov?(g.kws||[]).filter((k,j)=>!GZV.open.has('k'+j)).length:0)+(GZV.ttl?(g.chapters||[]).filter((c,j)=>!GZV.open.has('c'+j)).length:0);
+  const hidden=(GZV.cov?(g.kws||[]).filter((k,j)=>!GZV.open.has('k'+j)).length:0)+(GZV.ttl?(g.chapters||[]).filter((c,j)=>c.tbox&&!GZV.open.has('c'+j)).length:0);
   const tg=(lab,on,f)=>el('button',{'aria-pressed':String(on),onclick:f},lab);
   v.append(el('div',{class:'bar'},el('b',{},'제'+g.pyeon+'편'+(g.sub?' '+g.sub:'')+' 구조화'),
     el('button',{disabled:GZV.i<=0,onclick:()=>{GZV.i--;GZV.open.clear();gzDraw()}},'◀'),el('button',{disabled:GZV.i>=G.length-1,onclick:()=>{GZV.i++;GZV.open.clear();gzDraw()}},'▶'),

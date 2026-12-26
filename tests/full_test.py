@@ -2,7 +2,7 @@
 import asyncio,json,shutil,re
 from playwright.async_api import async_playwright
 B='http://localhost:8765/jojik-hoedok/'; O='/home/claude/work/out/'
-ZIPS=[O+f'경조_교재_r0{k}.zip' for k in (4,2,1,3)]+[O+'경조_구조화_모의고사_추가.zip']; ok=True
+ZIPS=[O+f'경조_교재_r0{k}.zip' for k in (4,2,1,3)]+[O+'경조_쪽지시험_구조화_모의고사_추가.zip']; ok=True
 def chk(n,c,x=''):
     global ok; ok&=bool(c); print('통과' if c else '★실패',n,x)
 async def main():
