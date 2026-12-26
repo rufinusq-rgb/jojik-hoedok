@@ -2207,8 +2207,8 @@ async function loadRounds(){
       for(const b of X.blanks||[]){const r=RO[b.rk];if(!r)continue;M.blanks.push({...b,id:(b.rk===LEG?'':b.rk+':')+b.id,p:b.p+r.start,q:QP(b.q,b.qr)})}
       for(const sp of X.qspans||[]){const r=RO[sp.rk];if(!r)continue;M.qspans=M.qspans||[];M.qspans.push({...sp,p:sp.p+r.start,q:QP(sp.q,sp.qr)})}
       if(Array.isArray(X.struct))for(const g of X.struct){M.struct=M.struct||[];M.struct.push({...g,dir:'quiz/'+pid+'/'})}
-      /* 교재 그림·표 모음(시험장용으로 줄인 그림 포함) */
-      if(Array.isArray(X.figs)){M.figs=M.figs||[];for(const f of X.figs){const r=RO[f.rk];M.figs.push({...f,p:r?f.i+r.start:null,dir:'quiz/'+pid+'/'})}}
+      /* 교재 그림·표 모음(시험장용으로 줄인 그림 포함). 같은 k가 뒤 파일(이름순)에 또 있으면 뒤의 것이 이긴다: 고친 그림만 담은 작은 파일로 갈아 끼우기용 */
+      if(Array.isArray(X.figs)){M.figs=M.figs||[];for(const f of X.figs){const r=RO[f.rk];const y={...f,p:r?f.i+r.start:null,dir:'quiz/'+pid+'/'},o=M.figs.findIndex(x=>x.k===f.k);if(o>=0)M.figs[o]=y;else M.figs.push(y)}}
       /* 목차 글자 고침(OCR 오류): 교재 묶음을 다시 넣지 않고 추가 파일로 고친다. old가 맞을 때만 바꾼다 */
       for(const f of X.headfix||[]){const id=(f.rk===LEG?'':f.rk+':')+f.id;const h=M.heads.find(h=>h.id===id);if(h&&(!f.old||h.t===f.old))h.t=f.t}}
   }catch(e){console.warn('patches',e)}
