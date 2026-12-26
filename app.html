@@ -365,6 +365,32 @@ body.noside #back{left:calc(16px + env(safe-area-inset-left,0px))}
 .gzk.cov.ttl{background:#5a6c96}
 .gzk.cov:hover{background:#97a0af}
 .gzk.open{background:rgba(255,205,0,.28)}
+#fgv{position:fixed;inset:0;z-index:70;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#fgv .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+#fgv .bar .sp{flex:1}
+#fgv .bar button,#fgv .bar select,#fgv .bar input,#fgv .fb button{font:inherit;font-size:13px;padding:6px 11px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+#fgv .bar button,#fgv .fb button{cursor:pointer}
+#fgv .bar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel);font-weight:600}
+#fgv .bar button:disabled{opacity:.4}
+#fgv .bar select{max-width:min(320px,60vw)}
+#fgv .bar input{width:130px}
+#fgv .seg{display:flex;gap:2px}
+#fgv .scr{flex:1;min-height:0;overflow:auto;padding:12px 12px 70px;-webkit-overflow-scrolling:touch}
+#fgv .fgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;align-items:start;max-width:1700px;margin:0 auto}
+#fgv .fgh{grid-column:1/-1;font-size:14px;font-weight:700;margin:10px 0 0}
+#fgv .fgc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-width:0;display:block;width:100%}
+#fgv .fgt{font-size:13px;font-weight:600;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere}
+#fgv .fgt small{font-weight:400;color:var(--ink-2);margin-left:4px;white-space:nowrap}
+#fgv img{display:block;max-width:100%;height:auto;background:#fff;border-radius:4px;margin:0 auto}
+#fgv .fgc img{max-height:300px;width:auto}
+#fgv .my{display:inline-block;font-size:11px;font-weight:600;background:#2f6f45;color:#fff;border-radius:4px;padding:1px 6px;margin-left:5px}
+#fgv .fgd{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#fgv .fgd h3{margin:10px 0 0;font-size:13px;color:var(--ink-2);font-weight:600}
+#fgv .fgd .im{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+#fgv .fgd .im img{width:100%}
+#fgv .fgd .im.o img{width:auto}
+#fgv .fb{display:flex;gap:6px;flex-wrap:wrap}
+#fgv .fgn{font-size:13px;color:var(--ink-2);padding:14px;text-align:center}
 #gzv .note{font-size:12px;color:#9aa3b2;padding:0 10px 8px}
 #sheet{position:fixed;inset:0;z-index:50;background:rgba(10,14,20,.45);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 #sheet .card{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);width:min(980px,100%);max-height:100%;display:grid;grid-template-rows:auto 1fr;min-height:0}
@@ -488,7 +514,7 @@ textarea.dump{width:100%;min-height:160px;font:12px/1.4 ui-monospace,monospace;b
     <aside id="side">
       <div class="head"><div style="display:flex;gap:6px;align-items:center"><input id="q" style="flex:1;min-width:0" type="search" placeholder="교재 검색 (예: 호손)" autocomplete="off"><button class="tb" id="sideClose" title="왼쪽 목차 접기" aria-label="왼쪽 목차 접기">◀</button></div>
         <div id="legend" aria-label="표시 안내"><span><i class="lv1"></i>Ⅰ Ⅱ</span><span><i class="lv2"></i>1. 2.</span><span><i class="lv3"></i>(1) (2)</span><span><i class="lv4"></i>1) 2)</span><span><i class="lv5"></i>① ②</span><span><i style="background:var(--kw)"></i>쪽지 키워드</span><span><i style="background:#7b4fd6;width:3px"></i>쪽지 답 범위</span><span><i style="box-shadow:inset 0 -2px 0 #364fc7"></i>공헌</span><span><i style="box-shadow:inset 0 -2px 0 #0b7285"></i>비판·한계</span></div></div>
-      <div id="tabs" role="tablist"><button id="tabToc" aria-pressed="true">목차</button><button id="tabDm" aria-pressed="false">두문자</button><button id="tabSt" aria-pressed="false">조문</button><button id="tabSc" aria-pressed="false">학자</button><button id="tabGz" aria-pressed="false">구조</button><button id="tabAn" aria-pressed="false" title="Ⅰ 단위로 아래 목차를 가리고 떠올려 보기">답안</button></div>
+      <div id="tabs" role="tablist"><button id="tabToc" aria-pressed="true">목차</button><button id="tabDm" aria-pressed="false">두문자</button><button id="tabSt" aria-pressed="false">조문</button><button id="tabSc" aria-pressed="false">학자</button><button id="tabGz" aria-pressed="false">구조</button><button id="tabAn" aria-pressed="false" title="Ⅰ 단위로 아래 목차를 가리고 떠올려 보기">답안</button><button id="tabFg" aria-pressed="false" title="교재 그림·표 모아 보기, 시험장용으로 줄인 그림">그림</button></div>
       <div id="cur"></div>
       <div id="tree"></div>
     </aside>
@@ -771,7 +797,7 @@ function codeLaws(){return CODE_DEFAULT}
 function inCode(t){return codeLaws().includes(t.law)}
 function statLabel(t){return (t.law||'법령 미상')+' 제'+t.art+'조'+(t.sub||'')+(t.detail?' '+t.detail:'')}
 let SIDE='toc';
-function setSide(v){SIDE=v;$('#tabToc').setAttribute('aria-pressed',String(v==='toc'));$('#tabSc').setAttribute('aria-pressed',String(v==='sc'));$('#side').classList.toggle('sc',v==='sc'||v==='dm'||v==='gz'||v==='an');{const g=$('#tabGz');if(g)g.setAttribute('aria-pressed',String(v==='gz'))}{const g=$('#tabAn');if(g)g.setAttribute('aria-pressed',String(v==='an'))}$('#tabDm').setAttribute('aria-pressed',String(v==='dm'));$('#tabSt').setAttribute('aria-pressed',String(v==='st'));$('#q').value='';renderTree()}
+function setSide(v){SIDE=v;$('#tabToc').setAttribute('aria-pressed',String(v==='toc'));$('#tabSc').setAttribute('aria-pressed',String(v==='sc'));$('#side').classList.toggle('sc',v==='sc'||v==='dm'||v==='gz'||v==='an'||v==='fg');{const g=$('#tabFg');if(g)g.setAttribute('aria-pressed',String(v==='fg'))}{const g=$('#tabGz');if(g)g.setAttribute('aria-pressed',String(v==='gz'))}{const g=$('#tabAn');if(g)g.setAttribute('aria-pressed',String(v==='an'))}$('#tabDm').setAttribute('aria-pressed',String(v==='dm'));$('#tabSt').setAttribute('aria-pressed',String(v==='st'));$('#q').value='';renderTree()}
 function showStat(t){if(!U.side&&window.innerWidth>820){U.side=true;applyLayout(true);saveU()}if(window.innerWidth<=820)$('#side').classList.add('open');setSide('st');
   setTimeout(()=>{const e=document.querySelector('[data-art="'+CSS.escape((t.law||'')+'|'+t.art+(t.sub||''))+'"]');if(e){e.scrollIntoView({block:'center'});e.style.background='var(--st-soft)';setTimeout(()=>e.style.background='',1600)}},60)}
 function renderStats(){
@@ -1070,6 +1096,93 @@ function anDraw(top){const v=$('#anv');if(!v)return;const B=answerBlocks();const
       el('span',{class:'ann'},(ANV.num&&!op)?'□':no),op?el('span',{class:'ant'},tx):el('span',{class:'anc'},' '),(r.n>=2&&U.hn!==false)?hcBadge(r.n,'hcn',17,10.5,'바로 아래 항목 '+r.n+'개'):null);
     L.append(row)});
   sc.append(L);v.append(sc);if(!top)sc.scrollTop=oy}
+/* ---------- 그림·표 모음 (2026-12-27) ----------
+   추가 파일의 figs: 교재에서 자른 그림·표와 시험장용으로 줄인 그림. 사용자가 직접 그린 그림으로 바꿔 끼울 수 있다.
+   U.figMy[k]={id,t,w,h,old:[…]} id=바꾼 그림(없으면 null), old=전에 넣었던 그림들(지우지 않음). 그림 자체는 페이지 이미지 교체와 같은 곳(blobs, 드라이브 「이미지_<id>.jpg」)에 둔다.
+   localStorage 'jojik:figMirror'에 한 벌 더 두고, 그림마다 더 나중에 바꾼 쪽을 남긴다. */
+const FGV={v:'s',g:'',ch:'',q:'',h:false,k:null,y:0};
+let FGC=null;
+function figList(){if(FGC&&FGC.d===D)return FGC.l;const hs=(D.heads||[]).filter(h=>h.lv===2).sort((a,b)=>a.p-b.p||a.y-b.y);
+  const l=(D.figs||[]).filter(f=>f.p!=null).slice().sort((a,b)=>a.p-b.p||a.y-b.y).map(f=>{let c=null;for(const h of hs){if(h.p<f.p||(h.p===f.p&&h.y<=f.y))c=h;else break}
+    const r=roundOf(f.p);if(c&&r&&c.p<r.start)c=null;return {...f,ch:c?c.id:'r:'+(r?r.key:''),ct:c?c.t:(r?r.title:''),part:r?r.title:''}});
+  FGC={d:D,l};return l}
+function figIds(){const o=[];for(const m of Object.values(U.figMy||{})){if(m&&m.id)o.push(m.id);for(const x of (m&&m.old)||[])o.push(x)}return o}
+function figMerge(){U.figMy=U.figMy&&typeof U.figMy==='object'?U.figMy:{};let n=0;
+  try{const m=JSON.parse(localStorage.getItem('jojik:figMirror')||'{}');for(const [k,v] of Object.entries(m)){const c=U.figMy[k];if(!v)continue;if(!c||(v.t||0)>(c.t||0)){const old=new Set([...(v.old||[]),...((c&&c.old)||[]),...(c&&c.id&&c.id!==v.id?[c.id]:[])]);U.figMy[k]={...v,old:[...old]};n++}
+      else if(c&&v.id&&v.id!==c.id&&!(c.old||[]).includes(v.id)){c.old=[...(c.old||[]),v.id];n++}}}catch(e){}
+  figMirror();if(n&&!Store.blocked)saveU();return n}
+function figMirror(){try{if(Object.keys(U.figMy||{}).length)localStorage.setItem('jojik:figMirror',JSON.stringify(U.figMy))}catch(e){}}
+function figSet(k,id,w,h){const c=(U.figMy=U.figMy||{})[k]||{};const old=new Set(c.old||[]);if(c.id)old.add(c.id);if(id)old.delete(id);
+  U.figMy[k]={id:id||null,t:Date.now(),w:w||null,h:h||null,old:[...old]};figMirror();saveU()}
+const figMine=f=>{const m=(U.figMy||{})[f.k];return m&&m.id?m:null};
+const figNo=f=>(f.g==='t'?'표 ':'그림 ')+f.n;
+const figHas=(f,v)=>v==='o'?true:v==='m'?!!figMine(f):!!(f.s||figMine(f));
+function figImg(f,v){// v: 'o' 교재 그림, 's' 시험장용(내 그림이 있으면 내 그림)
+  const m=v!=='o'&&figMine(f);const d=v==='o'?f.o:m?[m.w,m.h]:f.s;const base=v==='o'?f.dir+f.k+'.jpg':f.s?f.dir+f.k+'s.png':'';
+  const im=el('img',{loading:'lazy',decoding:'async',alt:figNo(f)+' '+f.t,width:d&&d[0],height:d&&d[1]});
+  if(m)im.addEventListener('error',()=>{if(im.dataset.fb)return;im.dataset.fb='1';const n=el('div',{class:'fgn'},'바꿔 넣은 내 그림이 아직 이 기기에 없습니다. 드라이브에 연결되면 받아 옵니다.');
+    if(base){im.removeAttribute('width');im.removeAttribute('height');im.src=base;im.after(n)}else im.replaceWith(n)});
+  im.src=m?'_blob/'+m.id:base;return im}
+function figShown(){const nz=x=>x.toLowerCase().replace(/[^0-9a-z가-힣]/g,'');const q=nz(FGV.q);
+  return figList().filter(f=>figHas(f,FGV.v)&&(FGV.h||f.g!=='h'||FGV.v!=='o')&&(!FGV.g||(FGV.g==='t')===(f.g==='t'))&&(!FGV.ch||f.ch===FGV.ch)&&(!q||nz(figNo(f)+f.t+' '+f.ct).includes(q)||f.lab+'쪽'===q))}
+function renderFg(){const t=$('#tree');t.textContent='';const L=figList();
+  if(!L.length){t.append(el('div',{class:'empty'},'그림 모음이 아직 없습니다. 첫 화면의 「묶음 파일 넣기」로 「경조_그림모음.zip」을 넣어 주세요.'));return}
+  const big=(v,a,b)=>el('button',{class:'tb',style:'display:block;width:100%;text-align:left;padding:10px 12px;line-height:1.4',onclick:()=>figOpen(v,'')},el('b',{},a),el('br'),el('span',{style:'font-size:12px;color:var(--ink-2)'},b));
+  const nm=L.filter(figMine).length;
+  t.append(el('div',{style:'display:grid;gap:6px;padding:4px 8px 8px'},big('s','시험장용 그림','답안지에 옮길 수 있게 줄인 것 '+L.filter(f=>figHas(f,'s')).length+'개'),big('o','교재 그림','교재의 그림·표 그대로 '+L.length+'개'),nm?big('m','내가 바꾼 그림',nm+'개'):null));
+  const box=el('div',{class:'gzs'});box.append(el('div',{style:'font-size:12px;color:var(--ink-2)'},'장을 누르면 그 장 것만 모아 봅니다'));let part=null,ch=null;
+  const cnt={};L.forEach(f=>{const c=cnt[f.ch]=cnt[f.ch]||[0,0];c[f.g==='t'?1:0]++});
+  for(const f of L){if(f.part!==part){part=f.part;box.append(el('div',{class:'gzc',style:'cursor:default;margin-top:10px'},part))}
+    if(f.ch!==ch){ch=f.ch;const id=f.ch,c=cnt[id];box.append(el('div',{class:'gzi',style:'padding:5px 0 5px 8px',onclick:()=>figOpen(FGV.v==='m'?'s':FGV.v,id)},f.ct+' ',el('span',{style:'color:#9aa3b2;font-size:11px;white-space:nowrap'},'그림 '+c[0]+' · 표 '+c[1])))}}
+  t.append(box)}
+function figOpen(v,ch){FGV.v=v;FGV.ch=ch||'';FGV.q='';FGV.g='';FGV.k=null;FGV.y=0;let e=$('#fgv');if(!e){e=el('div',{id:'fgv',role:'dialog','aria-label':'그림 모음'});document.body.append(e)}if(window.innerWidth<=820)$('#side').classList.remove('open');figDraw()}
+function figClose(){const e=$('#fgv');if(e)e.remove();FGV.k=null;if(SIDE==='fg'&&!$('#q').value.trim())renderTree()}
+function figDraw(){const e=$('#fgv');if(!e)return;e.textContent='';FGV.k?figOne(e):figGrid(e)}
+function figGrid(e){
+  const tg=(lab,on,f)=>el('button',{'aria-pressed':String(on),onclick:f},lab);const re=()=>{FGV.y=0;figDraw()};
+  const sel=el('select',{'aria-label':'장 고르기',onchange:x=>{FGV.ch=x.target.value;re()}},el('option',{value:''},'모든 장'));
+  {let part=null,g=null,seen=new Set();for(const f of figList()){if(f.part!==part){part=f.part;g=el('optgroup',{label:part});sel.append(g)}if(!seen.has(f.ch)){seen.add(f.ch);g.append(el('option',{value:f.ch},f.ct))}}}sel.value=FGV.ch;
+  const cnt=el('span',{style:'font-size:12px;color:var(--ink-2)'});const sc=el('div',{class:'scr'});
+  const body=()=>{sc.textContent='';const L=figShown();cnt.textContent=L.length+'개';if(!L.length){sc.append(el('div',{class:'fgn'},FGV.v==='m'?'아직 바꾼 그림이 없습니다. 그림을 눌러 「내 그림으로 바꾸기」를 누르면 여기에 모입니다.':'찾는 그림이 없습니다.'));return}
+    const g=el('div',{class:'fgg'});let ch=null;
+    for(const f of L){if(f.ch!==ch){ch=f.ch;g.append(el('div',{class:'fgh'},(f.part.match(/^제\d+편/)||[''])[0]+' '+f.ct))}
+      g.append(el('button',{class:'fgc','data-k':f.k,onclick:()=>{FGV.y=sc.scrollTop;FGV.k=f.k;figDraw()}},el('div',{class:'fgt'},figNo(f)+'  '+f.t,el('small',{},f.lab+'쪽'),figMine(f)?el('span',{class:'my'},'내 그림'):null),figImg(f,FGV.v==='o'?'o':'s')))}
+    sc.append(g)};
+  let qt;const q=el('input',{type:'search',placeholder:'제목 찾기','aria-label':'제목 찾기',value:FGV.q,oninput:x=>{clearTimeout(qt);qt=setTimeout(()=>{FGV.q=x.target.value;body();sc.scrollTop=0},200)}});
+  e.append(el('div',{class:'bar'},el('div',{class:'seg'},tg('시험장용',FGV.v==='s',()=>{FGV.v='s';re()}),tg('교재 그림',FGV.v==='o',()=>{FGV.v='o';re()}),tg('내 그림',FGV.v==='m',()=>{FGV.v='m';re()})),
+    el('div',{class:'seg'},tg('전체',!FGV.g,()=>{FGV.g='';re()}),tg('그림',FGV.g==='f',()=>{FGV.g='f';re()}),tg('표',FGV.g==='t',()=>{FGV.g='t';re()})),sel,q,
+    FGV.v==='o'?tg('인물 사진',FGV.h,()=>{FGV.h=!FGV.h;re()}):null,cnt,el('span',{class:'sp'}),el('button',{onclick:figClose},'닫기 ✕')),sc);
+  body();sc.scrollTop=FGV.y}
+function figOne(e){const L=figShown();const all=figList();let i=L.findIndex(f=>f.k===FGV.k);const f=i>=0?L[i]:all.find(x=>x.k===FGV.k);if(!f){FGV.k=null;figDraw();return}
+  const go=d=>{const x=L[i+d];if(x){FGV.k=x.k;figDraw()}};const m=figMine(f),rec=(U.figMy||{})[f.k];const prev=rec&&(rec.old||[]).length?rec.old[rec.old.length-1]:null;
+  e.append(el('div',{class:'bar'},el('button',{onclick:()=>{FGV.k=null;figDraw()}},'◀ 목록'),el('button',{disabled:i<=0,'aria-label':'앞 그림',onclick:()=>go(-1)},'이전'),el('button',{disabled:i<0||i>=L.length-1,'aria-label':'다음 그림',onclick:()=>go(1)},'다음'),i>=0?el('span',{style:'font-size:12px;color:var(--ink-2)'},(i+1)+'/'+L.length):null,
+    el('span',{class:'sp'}),el('button',{onclick:()=>{figClose();jumpTo(f.p,Math.max(0,f.y-.01),true)}},'교재에서 보기'),el('button',{onclick:figClose},'닫기 ✕')));
+  const d=el('div',{class:'fgd'});d.append(el('div',{class:'fgt',style:'font-size:17px'},figNo(f)+'  '+f.t,el('small',{},f.lab+'쪽')));
+  const pick=()=>{const x=el('input',{type:'file',accept:'image/*',hidden:true,onchange:()=>{const b=x.files[0];x.remove();if(b)figPut(f,b)}});document.body.append(x);x.click()};
+  const ex=[el('h3',{},m?'시험장용 (내 그림)':'시험장용')];
+  ex.push(m||f.s?el('div',{class:'im'},figImg(f,'s')):el('div',{class:'im fgn',style:'color:#666'},'사진이거나 답안에 그릴 그림이 아니어서 줄인 그림은 만들지 않았습니다.'));
+  ex.push(el('div',{class:'fb'},el('button',{onclick:pick},m||f.s?'내 그림으로 바꾸기':'내 그림 넣기'),
+    m?el('button',{onclick:()=>{figSet(f.k,null);figDraw();toast('원래 그림으로 되돌렸습니다. 내 그림은 지워지지 않았습니다',3000)}},f.s?'원래 그림으로':'내 그림 빼기'):null,
+    prev?el('button',{onclick:()=>figBack(f,prev)},m?'전에 넣은 내 그림으로':'내 그림 다시 쓰기'):null));
+  d.append(...ex,el('h3',{},'교재'),el('div',{class:'im o'},figImg(f,'o')));
+  e.append(el('div',{class:'scr'},d))}
+async function figBack(f,id){let w=null,h=null;try{const im=new Image();im.src='_blob/'+id;await im.decode();w=im.naturalWidth;h=im.naturalHeight}catch(e){}figSet(f.k,id,w,h);figDraw();toast('내 그림으로 바꿨습니다')}
+async function figPut(f,file){
+  if(Store.blocked){toast('기록을 불러오지 못한 상태라 바꾸지 않았습니다. 새로고침한 뒤 다시 해 주세요.',5000);return}
+  const url=URL.createObjectURL(file);
+  try{const im=new Image();im.src=url;try{await im.decode()}catch(e){toast('이 파일은 그림으로 열리지 않습니다. JPG나 PNG 그림을 골라 주세요.',4500);return}
+    const k=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));if(!blob)throw new Error('그림을 바꾸지 못했습니다');
+    const as=await window.claude.use('assets');const up=await as.upload(blob,{type:'image/jpeg'});
+    figSet(f.k,up.id,w,h);if($('#fgv')&&FGV.k===f.k)figDraw();toast(figNo(f)+': 내 그림으로 바꿨습니다');syncImgs()
+  }catch(e){console.warn('figPut',e);toast(e&&(e.name==='QuotaExceededError'||e.code==='quota_exceeded')?'저장 공간이 부족해 바꾸지 못했습니다. 원래 그림은 그대로입니다.':'그림을 바꾸지 못했습니다. 원래 그림은 그대로입니다.',4500)}
+  finally{URL.revokeObjectURL(url)}}
+function figGot(got){if($('#fgv')&&figIds().some(i=>got.has(i)))figDraw()}
+document.addEventListener('keydown',e=>{if(!$('#fgv')||!$('#sheet').hidden)return;const inp=/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'');e.stopImmediatePropagation();
+  if(e.key==='Escape'){e.preventDefault();if(FGV.k){FGV.k=null;figDraw()}else figClose()}
+  else if(!inp&&FGV.k&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();const b=$('#fgv [aria-label="'+(e.key==='ArrowLeft'?'앞':'다음')+' 그림"]');if(b&&!b.disabled)b.click()}},true);
+document.addEventListener('paste',e=>{if(!$('#fgv')||!FGV.k)return;const it=[...((e.clipboardData&&e.clipboardData.items)||[])].find(i=>i.type.startsWith('image/'));if(!it)return;const f=figList().find(x=>x.k===FGV.k),b=it.getAsFile();if(f&&b){e.preventDefault();figPut(f,b)}});
 function renderGz(){const t=$('#tree');t.textContent='';const G=D.struct||[];
   if(!G.length){t.append(el('div',{class:'empty'},'구조화 자료가 아직 없습니다. 「묶음 파일 넣기」로 구조화 파일을 넣어 주세요.'));return}
   t.append(el('div',{class:'empty',style:'text-align:left;padding:4px 8px 6px'},'키워드를 누르면 교재 그곳으로 갑니다. 「백지 복원」은 장 제목만 보고 키워드를 떠올린 뒤 눌러서 확인합니다.'));
@@ -1150,6 +1263,7 @@ function renderTree(){
   if(SIDE==='sc'){renderScholars();return}
   if(SIDE==='gz'){renderGz();return}
   if(SIDE==='an'){renderAn();return}
+  if(SIDE==='fg'){renderFg();return}
   if(SIDE==='dm'){renderDmTab();return}
   const t=$('#tree');
   /* 목차가 그대로면 만들어 둔 것을 다시 쓴다(3천9백여 줄을 다시 만들면 태블릿에서 1초 넘게 멈춤) */
@@ -1894,7 +2008,7 @@ $('#hlShowBtn').addEventListener('click',e=>{U.hlShow=!(U.hlShow!==false);e.curr
 $('#hnBtn').addEventListener('click',e=>{U.hn=!(U.hn!==false);e.currentTarget.setAttribute('aria-pressed',String(U.hn));saveU();renderAll();renderTree()});
 $('#cmBtn').addEventListener('click',e=>{U.cm=!(U.cm!==false);e.currentTarget.setAttribute('aria-pressed',String(U.cm));saveU();renderAll()});
 $('#stBtn').addEventListener('click',e=>{U.st=!(U.st!==false);e.currentTarget.setAttribute('aria-pressed',String(U.st));saveU();renderAll()});
-$('#tabToc').addEventListener('click',()=>setSide('toc'));$('#tabDm').addEventListener('click',()=>setSide('dm'));$('#tabSc').addEventListener('click',()=>setSide('sc'));$('#tabGz').addEventListener('click',()=>setSide('gz'));$('#tabAn').addEventListener('click',()=>setSide('an'));$('#tabSt').addEventListener('click',()=>setSide('st'));
+$('#tabToc').addEventListener('click',()=>setSide('toc'));$('#tabDm').addEventListener('click',()=>setSide('dm'));$('#tabSc').addEventListener('click',()=>setSide('sc'));$('#tabGz').addEventListener('click',()=>setSide('gz'));$('#tabAn').addEventListener('click',()=>setSide('an'));$('#tabFg').addEventListener('click',()=>setSide('fg'));$('#tabSt').addEventListener('click',()=>setSide('st'));
 $('#kwBtn').addEventListener('click',e=>{U.kw=!U.kw;e.currentTarget.setAttribute('aria-pressed',String(U.kw));saveU();renderAll()});
 $('#wrongBtn').addEventListener('click',openWrong);$('#quizBtn').addEventListener('click',()=>openQuiz());
 $('#qsBtn').addEventListener('click',e=>{U.qs=!(U.qs!==false);e.currentTarget.setAttribute('aria-pressed',String(U.qs));saveU();renderAll()});$('#finalBtn').addEventListener('click',openFinal);
@@ -2035,15 +2149,15 @@ async function replacePages(file,startI,log){
 let IMGSYNC=null,IMGSYNC_T=0;
 async function syncImgs(say){
   const I=window.JOJIK;if(!I||!I.Images)return;
-  const ids=Object.values(U.pageImg||{});if(!ids.length)return;
+  const ids=[...Object.values(U.pageImg||{}),...figIds()];if(!ids.length)return;
   if(!I.Drive.token()){if(say)say('드라이브가 연결돼 있지 않아 바꾼 그림을 아직 드라이브에 보관하지 못했습니다. 연결되면 자동으로 보관합니다.');return}
   if(IMGSYNC)return IMGSYNC;
   IMGSYNC=(async()=>{try{
     if(say)say('바꾼 그림을 드라이브에 보관하는 중…');
     const r=await I.Images.sync(ids);IMGSYNC_T=Date.now();
-    if(r.got.length){const got=new Set(r.got);const ps=new Set();D.pages.forEach(pg=>{if(got.has(U.pageImg[sk(pg.i)]))ps.add(pg.i)});refreshImgs(ps)}
+    if(r.got.length){const got=new Set(r.got);const ps=new Set();D.pages.forEach(pg=>{if(got.has(U.pageImg[sk(pg.i)]))ps.add(pg.i)});refreshImgs(ps);figGot(got)}
     if(say)say('드라이브 보관: 새로 올림 '+r.up+'쪽'+(r.fail?' · 실패 '+r.fail+'쪽(다음에 다시 시도)':''));
-    else if(r.down)toast('다른 기기에서 바꾼 교재 그림 '+r.down+'쪽을 받아 왔습니다');
+    else if(r.down)toast('다른 기기에서 바꾼 그림 '+r.down+'장을 받아 왔습니다');
   }catch(e){console.warn('syncImgs',e);if(say)say('드라이브 보관 실패: '+(e.message||e)+' (다음에 다시 시도)')}
   finally{IMGSYNC=null}})();
   return IMGSYNC}
@@ -2093,6 +2207,8 @@ async function loadRounds(){
       for(const b of X.blanks||[]){const r=RO[b.rk];if(!r)continue;M.blanks.push({...b,id:(b.rk===LEG?'':b.rk+':')+b.id,p:b.p+r.start,q:QP(b.q,b.qr)})}
       for(const sp of X.qspans||[]){const r=RO[sp.rk];if(!r)continue;M.qspans=M.qspans||[];M.qspans.push({...sp,p:sp.p+r.start,q:QP(sp.q,sp.qr)})}
       if(Array.isArray(X.struct))for(const g of X.struct){M.struct=M.struct||[];M.struct.push({...g,dir:'quiz/'+pid+'/'})}
+      /* 교재 그림·표 모음(시험장용으로 줄인 그림 포함) */
+      if(Array.isArray(X.figs)){M.figs=M.figs||[];for(const f of X.figs){const r=RO[f.rk];M.figs.push({...f,p:r?f.i+r.start:null,dir:'quiz/'+pid+'/'})}}
       /* 목차 글자 고침(OCR 오류): 교재 묶음을 다시 넣지 않고 추가 파일로 고친다. old가 맞을 때만 바꾼다 */
       for(const f of X.headfix||[]){const id=(f.rk===LEG?'':f.rk+':')+f.id;const h=M.heads.find(h=>h.id===id);if(h&&(!f.old||h.t===f.old))h.t=f.t}}
   }catch(e){console.warn('patches',e)}
@@ -2105,7 +2221,7 @@ async function loadRounds(){
 /* ---------- boot ---------- */
 function normU(u){const b={ov:{blanks:{},heads:{},links:{},dumunja:{},stats:{},proseMarks:{},caseMarks:{}},add:{blanks:[],heads:[],links:[],dumunja:[],stats:[],proseMarks:[],caseMarks:[],hls:[]},res:{},dres:{},qres:{},reads:{},confirmed:null,pageImg:{},band:true,kw:true,st:true,cres:{},cstar:{},zoom:1,spread:true,fit:false,side:true};
   u=u||{};for(const k of Object.keys(u))if(u[k]!==undefined)b[k]=u[k];for(const k of['ov','add'])for(const kk of['blanks','heads','links','dumunja','stats','proseMarks','caseMarks'])b[k][kk]=b[k][kk]||(k==='ov'?{}:[]);b.add.hls=b.add.hls||[];return b}
-function applyU(){applyMenu();applyEye();$('#bandBtn').setAttribute('aria-pressed',String(U.band));{const b=$('#hnBtn');if(b)b.setAttribute('aria-pressed',String(U.hn!==false))}{const b=$('#hlShowBtn');if(b)b.setAttribute('aria-pressed',String(U.hlShow!==false))}$('#kwBtn').setAttribute('aria-pressed',String(U.kw!==false));$('#stBtn').setAttribute('aria-pressed',String(U.st!==false));$('#cmBtn').setAttribute('aria-pressed',String(U.cm!==false));$('#pmBtn').setAttribute('aria-pressed',String(U.pm!==false));$('#qsBtn').setAttribute('aria-pressed',String(U.qs!==false));updateStatus();applyLayout(true);PG.forEach((p,i)=>{p.img.src=pageSrc(i);if(p.canvas)drawStrokes(i)});renderAll();renderTree();renderCur();updateSub()}
+function applyU(){figMerge();applyMenu();applyEye();$('#bandBtn').setAttribute('aria-pressed',String(U.band));{const b=$('#hnBtn');if(b)b.setAttribute('aria-pressed',String(U.hn!==false))}{const b=$('#hlShowBtn');if(b)b.setAttribute('aria-pressed',String(U.hlShow!==false))}$('#kwBtn').setAttribute('aria-pressed',String(U.kw!==false));$('#stBtn').setAttribute('aria-pressed',String(U.st!==false));$('#cmBtn').setAttribute('aria-pressed',String(U.cm!==false));$('#pmBtn').setAttribute('aria-pressed',String(U.pm!==false));$('#qsBtn').setAttribute('aria-pressed',String(U.qs!==false));updateStatus();applyLayout(true);PG.forEach((p,i)=>{p.img.src=pageSrc(i);if(p.canvas)drawStrokes(i)});renderAll();renderTree();renderCur();updateSub()}
 (async function boot(){
   try{D=await loadRounds()}catch(e){if(window.JOJIK){location.replace('index.html#stay');return}throw e}
   try{markExq()}catch(e){console.warn('markExq',e)}
@@ -2128,7 +2244,7 @@ function applyU(){applyMenu();applyEye();$('#bandBtn').setAttribute('aria-presse
     if(document.visibilityState!=='visible'||Store.mode!=='db'||('main' in Store.q)||Store.busy.main)return;
     const u2=await Store.get('main');if(!u2)return;
     if(JSON.stringify(u2.add)===JSON.stringify(U.add)&&JSON.stringify(u2.res)===JSON.stringify(U.res))return;
-    const keep={menu:U.menu,side:U.side,zoom:U.zoom};const oldMine=mineSnap();U=normU(u2);Object.assign(U,keep);Store.blocked=false;fixAdds();if(mergeMine(oldMine))saveU();refreshImgs();renderAll();updateSub();syncImgs()});
+    const keep={menu:U.menu,side:U.side,zoom:U.zoom};const oldMine=mineSnap();U=normU(u2);Object.assign(U,keep);figMerge();Store.blocked=false;fixAdds();if(mergeMine(oldMine))saveU();refreshImgs();renderAll();updateSub();syncImgs()});
 })();
 </script>
 
