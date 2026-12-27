@@ -1115,7 +1115,7 @@ function figMirror(){try{if(Object.keys(U.figMy||{}).length)localStorage.setItem
 function figSet(k,id,w,h){const c=(U.figMy=U.figMy||{})[k]||{};const old=new Set(c.old||[]);if(c.id)old.add(c.id);if(id)old.delete(id);
   U.figMy[k]={id:id||null,t:Date.now(),w:w||null,h:h||null,old:[...old]};figMirror();saveU()}
 const figMine=f=>{const m=(U.figMy||{})[f.k];return m&&m.id?m:null};
-const figNo=f=>(f.g==='t'?'표 ':'그림 ')+f.n;
+const figNo=f=>f.n==null?(f.g==='t'?'표(번호 없음)':'그림(번호 없음)'):(f.g==='t'?'표 ':'그림 ')+f.n;
 const figHas=(f,v)=>v==='o'?true:v==='m'?!!figMine(f):!!(f.s||figMine(f));
 function figImg(f,v){// v: 'o' 교재 그림, 's' 시험장용(내 그림이 있으면 내 그림)
   const m=v!=='o'&&figMine(f);const d=v==='o'?f.o:m?[m.w,m.h]:f.s;const base=v==='o'?f.dir+f.k+'.jpg':f.s?f.dir+f.k+'s.png':'';
