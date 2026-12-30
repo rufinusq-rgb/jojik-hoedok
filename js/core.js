@@ -365,14 +365,16 @@ const Images = {
    기기에만 있으면 올리고, 드라이브에만 있으면 받아서 넣는다. 지우지 않는다. */
 const Patches = {
   file: id => '쪽지_' + id + '.zip',
-  async sync(log){
+  async sync(log, onp){
     const r = {up:0, down:0};
     if(!Drive.token()) return r;
     const files = await Drive.list('쪽지_'); const local = await Content.patches();
     for(const id of local) if(!files.find(f => f.name === Patches.file(id))){
       try{ await Drive.saveBlob(Patches.file(id), await Content.exportPatch(id), 'application/zip'); r.up++; }catch(e){ if(log) log('쪽지시험 ' + id + ' 보관 실패: ' + e.message); } }
-    for(const f of files){ const id = f.name.slice(3, -4); if(local.includes(id) || !/^[A-Za-z0-9_-]+$/.test(id)) continue;
-      try{ await Content.importZip(await Drive.readBlob(f.id)); r.down++; }catch(e){ if(log) log('쪽지시험 ' + id + ' 받기 실패: ' + e.message); } }
+    const todo = files.filter(f => { const id = f.name.slice(3, -4); return !local.includes(id) && /^[A-Za-z0-9_-]+$/.test(id); });
+    if(todo.length && log) log('그림·쪽지시험 파일 ' + todo.length + '개를 받는 중…');
+    for(const [i, f] of todo.entries()){ const id = f.name.slice(3, -4); if(onp) onp(i, todo.length);
+      try{ await Content.importZip(await Drive.readBlob(f.id)); r.down++; }catch(e){ r.fail = (r.fail || 0) + 1; if(log) log('쪽지시험 ' + id + ' 받기 실패: ' + e.message); } }
     return r;
   }
 };

@@ -1106,6 +1106,11 @@ function figList(){if(FGC&&FGC.d===D)return FGC.l;const hs=(D.heads||[]).filter(
   const l=(D.figs||[]).filter(f=>f.p!=null).slice().sort((a,b)=>a.p-b.p||a.y-b.y).map(f=>{let c=null;for(const h of hs){if(h.p<f.p||(h.p===f.p&&h.y<=f.y))c=h;else break}
     const r=roundOf(f.p);if(c&&r&&c.p<r.start)c=null;return {...f,ch:c?c.id:'r:'+(r?r.key:''),ct:c?c.t:(r?r.title:''),part:r?r.title:''}});
   FGC={d:D,l};return l}
+// 그림이 덜 보이는 까닭: 교재를 아직 안 받은 편, 아직 못 받은 추가 파일
+function figLack(){const o=[],m={};(D.figs||[]).forEach(f=>{if(f.p==null)m[f.rk]=(m[f.rk]||0)+1});
+  for(const k of Object.keys(m).sort())o.push('제'+(+k.slice(1))+'편 '+m[k]+'개');const n=(D.figs||[]).length;
+  return o.length?'지금 이 기기에는 '+(n-Object.values(m).reduce((a,b)=>a+b,0))+'개만 보입니다. '+o.join(', ')+'는 그 편 교재를 받아야 나옵니다. 첫 화면에서 편마다 「드라이브에서 받기」를 눌러 주세요.':n<548?'그림을 아직 다 받지 못했습니다('+n+'/548개). 첫 화면에서 드라이브를 연결하고 「모두 받았습니다」가 뜰 때까지 기다려 주세요.':''}
+const figWarn=()=>{const t=figLack();return t?el('div',{class:'figlack',style:'margin:0 8px 10px;padding:10px 12px;border:1px solid #c98a2b;border-radius:8px;font-size:13px;line-height:1.5'},t,el('br'),el('a',{href:'index.html#stay',style:'color:inherit;font-weight:700'},'첫 화면으로 가기')):null};
 function figIds(){const o=[];for(const m of Object.values(U.figMy||{})){if(m&&m.id)o.push(m.id);for(const x of (m&&m.old)||[])o.push(x)}return o}
 function figMerge(){U.figMy=U.figMy&&typeof U.figMy==='object'?U.figMy:{};let n=0;
   try{const m=JSON.parse(localStorage.getItem('jojik:figMirror')||'{}');for(const [k,v] of Object.entries(m)){const c=U.figMy[k];if(!v)continue;if(!c||(v.t||0)>(c.t||0)){const old=new Set([...(v.old||[]),...((c&&c.old)||[]),...(c&&c.id&&c.id!==v.id?[c.id]:[])]);U.figMy[k]={...v,old:[...old]};n++}
@@ -1126,7 +1131,8 @@ function figImg(f,v){// v: 'o' 교재 그림, 's' 시험장용(내 그림이 있
 function figShown(){const nz=x=>x.toLowerCase().replace(/[^0-9a-z가-힣]/g,'');const q=nz(FGV.q);
   return figList().filter(f=>figHas(f,FGV.v)&&(FGV.h||f.g!=='h'||FGV.v!=='o')&&(!FGV.g||(FGV.g==='t')===(f.g==='t'))&&(!FGV.ch||f.ch===FGV.ch)&&(!q||nz(figNo(f)+f.t+' '+f.ct).includes(q)||f.lab+'쪽'===q))}
 function renderFg(){const t=$('#tree');t.textContent='';const L=figList();
-  if(!L.length){t.append(el('div',{class:'empty'},'그림 모음이 아직 없습니다. 첫 화면의 「묶음 파일 넣기」로 「경조_그림모음.zip」을 넣어 주세요.'));return}
+  {const w=figWarn();if(w&&(D.figs||[]).length)t.append(w)}
+  if(!L.length){if(!(D.figs||[]).length)t.append(el('div',{class:'empty'},'그림 모음이 아직 없습니다. 첫 화면의 「묶음 파일 넣기」로 「경조_그림모음.zip」을 넣어 주세요.'));return}
   const big=(v,a,b)=>el('button',{class:'tb',style:'display:block;width:100%;text-align:left;padding:10px 12px;line-height:1.4',onclick:()=>figOpen(v,'')},el('b',{},a),el('br'),el('span',{style:'font-size:12px;color:var(--ink-2)'},b));
   const nm=L.filter(figMine).length;
   t.append(el('div',{style:'display:grid;gap:6px;padding:4px 8px 8px'},big('s','시험장용 그림','답안지에 옮길 수 있게 줄인 것 '+L.filter(f=>figHas(f,'s')).length+'개'),big('o','교재 그림','교재의 그림·표 그대로 '+L.length+'개'),nm?big('m','내가 바꾼 그림',nm+'개'):null));
@@ -1143,7 +1149,7 @@ function figGrid(e){
   const sel=el('select',{'aria-label':'장 고르기',onchange:x=>{FGV.ch=x.target.value;re()}},el('option',{value:''},'모든 장'));
   {let part=null,g=null,seen=new Set();for(const f of figList()){if(f.part!==part){part=f.part;g=el('optgroup',{label:part});sel.append(g)}if(!seen.has(f.ch)){seen.add(f.ch);g.append(el('option',{value:f.ch},f.ct))}}}sel.value=FGV.ch;
   const cnt=el('span',{style:'font-size:12px;color:var(--ink-2)'});const sc=el('div',{class:'scr'});
-  const body=()=>{sc.textContent='';const L=figShown();cnt.textContent=L.length+'개';if(!L.length){sc.append(el('div',{class:'fgn'},FGV.v==='m'?'아직 바꾼 그림이 없습니다. 그림을 눌러 「내 그림으로 바꾸기」를 누르면 여기에 모입니다.':'찾는 그림이 없습니다.'));return}
+  const body=()=>{sc.textContent='';const L=figShown();cnt.textContent=L.length+'개';{const w=figWarn();if(w)sc.append(w)}if(!L.length){sc.append(el('div',{class:'fgn'},FGV.v==='m'?'아직 바꾼 그림이 없습니다. 그림을 눌러 「내 그림으로 바꾸기」를 누르면 여기에 모입니다.':'찾는 그림이 없습니다.'));return}
     const g=el('div',{class:'fgg'});let ch=null;
     for(const f of L){if(f.ch!==ch){ch=f.ch;g.append(el('div',{class:'fgh'},(f.part.match(/^제\d+편/)||[''])[0]+' '+f.ct))}
       g.append(el('button',{class:'fgc','data-k':f.k,onclick:()=>{FGV.y=sc.scrollTop;FGV.k=f.k;figDraw()}},el('div',{class:'fgt'},figNo(f)+'  '+f.t,el('small',{},f.lab+'쪽'),figMine(f)?el('span',{class:'my'},'내 그림'):null),figImg(f,FGV.v==='o'?'o':'s')))}
